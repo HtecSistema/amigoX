@@ -39,3 +39,48 @@ table{width:100%;border-collapse:collapse}th{padding:10px;text-align:left;font-s
 #painelAdmin p{font-size:13px;color:#64748B}
 .btn-cadastro{background:#fff;color:#0F172A;border:2px solid #E2E8F0;box-shadow:none}
 #boxCadastro input{margin-bottom:2px}
+/* LISTVIEW IGUAL A FOTO - SÓ TEXTO */
+.lista-admin{margin-top:16px}
+.lista-admin h3{font-size:15px;margin:0 0 8px}
+.lista-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.btn-limpar{background:#fff;color:#DC2626;border:1px solid #FCA5A5;padding:8px 12px;border-radius:10px;font-weight:800;cursor:pointer;font-size:12px}
+.listview{width:100%;border-collapse:collapse;background:#fff;font-size:13px}
+.listview th{background:#F8FAFC;color:#64748B;font-size:11px;font-weight:700;text-align:left;padding:12px 10px;white-space:nowrap;border-bottom:1px solid #E2E8F0}
+.listview td{padding:12px 10px;border-bottom:1px solid #F1F5F9;color:#0F172A;white-space:nowrap}
+.listview tr:hover td{background:#F8FAFC}
+.listview input[type="checkbox"]{width:16px;height:16px;cursor:pointer}
+
+/* LINHA MAIS BAIXA + FONTE MENOR */
+.listview th{
+  font-size: 10px !important;
+  padding: 6px 8px !important;
+}
+.listview td{
+  font-size: 12px !important;
+  padding: 6px 8px !important;
+  line-height: 1.2 !important;
+}
+.listview input[type="checkbox"]{
+  width: 14px !important;
+  height: 14px !important;
+}
+
+/* TABELA ATÉ 8 ITENS, DEPOIS BARRA */
+.lista-admin > div[style*="overflow"]{
+  max-height: 272px !important;
+  overflow-y: auto !important;
+  overflow-x: auto !important;
+}
+.listview thead th{
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 2 !important;
+  background: #F8FAFC !important;
+}
+
+/* QUEM JÁ SORTEOU FICA AZUL */
+.linha-azul td{
+  background: #DBEAFE !important;
+  color: #1E40AF !important;
+  font-weight: 700 !important;
+}
