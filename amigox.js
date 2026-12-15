@@ -111,6 +111,27 @@ async function salvarPresente(){
   if(d.erro) msgSistema(d.erro, 'erro'); else msgSistema('✅ Presente atualizado!', 'ok');
 }
 
+// NOVO - CANCELAR INSCRIÇÃO
+async function cancelarInscricao(){
+  if(!codigoValidado){ msgSistema('⚠️ Valida o código primeiro pra cancelar!', 'erro'); return; }
+  let zap = (document.getElementById('fContato').value || '').replace(/\D/g,'').slice(-11);
+  let cod = (document.getElementById('fCodigo').value||'').trim().toLowerCase();
+  let nome = document.getElementById('fNome').value || "você";
+  if(!confirm("Tem certeza que quer CANCELAR sua inscrição, " + nome + "? Não dá pra voltar!")) return;
+  let r = await fetch(URL + "?acao=cancelar&contato=" + encodeURIComponent(zap) + "&codigo=" + encodeURIComponent(cod));
+  let d = await r.json();
+  if(d.erro){ msgSistema('⚠️ ' + d.erro, 'erro'); return; }
+  msgSistema('✅ Inscrição cancelada! Você foi movido para Cancelado.', 'ok');
+  document.getElementById('fContato').value = "";
+  document.getElementById('fCodigo').value = "";
+  document.getElementById('fNome').value = "";
+  document.getElementById('fPresente').value = "";
+  document.getElementById('fItem').value = "";
+  document.getElementById('fStatus').value = "";
+  document.getElementById('fData').value = "";
+  codigoValidado = false;
+}
+
 async function meuAmigoX(){
   if(!codigoValidado){ msgSistema('⚠️ Valida o código primeiro!', 'erro'); return; }
   // NOVO - TRAVA SORTEIO ANTES DA HORA
