@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Amigo X 🎁</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="amigox.css">
+</head>
+<body>
+<div class="container">
+<header>
+  <b>🎁 AMIGO X</b>
+  <span class="badge-top">● ACESSO POR CÓDIGO</span>
+</header>
+
+<main>
+<section class="left">
+  <div id="boxAcesso">
+  <h2>Meu Acesso</h2>
+  <p class="sub">Digite seu Zap e seu código pra liberar</p>
+  <div class="row2">
+    <div>
+      <label>Digite o seu WhatsApp</label>
+      <input id="fContato" placeholder="(91) 90000-2155" inputmode="tel" maxlength="15" oninput="mascaraZap(this)" onblur="buscarDados()">
+    </div>
+    <div>
+      <label>Digite o seu Código</label>
+      <input id="fCodigo" placeholder="Ex: we3r98" maxlength="6" style="text-transform:lowercase">
+    </div>
+  </div>
+  <button class="btn btn2" onclick="confirmarCodigo()">🔓 VALIDAR CÓDIGO</button>
+  <button class="btn btn-cadastro" onclick="mostrarCadastro()">✨ SOU NOVO - QUERO ME CADASTRAR</button>
+  <div id="msg-sistema"></div>
+  <div id="erro-codigo">⚠️ Seu código não confere com o original.</div>
+
+  <hr>
+  <h3>Meus Dados</h3>
+  <div class="row2">
+    <div>
+      <label>Item</label>
+      <input id="fItem" disabled>
+    </div>
+    <div>
+      <label>Data</label>
+      <input id="fData" disabled>
+    </div>
+  </div>
+  <label>Nome do Participante</label><input id="fNome" disabled>
+  <label>Informe o seu Presente Desejado</label><input id="fPresente" disabled>
+  <label>Status</label><input id="fStatus" disabled>
+  <div class="row2" style="margin-top:12px">
+    <button class="btn btn3" id="btnSalvar" onclick="salvarPresente()" disabled>💾 SALVAR PRESENTE</button>
+    <button class="btn btn-sorteio" id="btnAmigoX" onclick="meuAmigoX()" disabled>🎲 MEU AMIGO X</button>
+  </div>
+  </div>
+
+  <div id="boxCadastro" style="display:none">
+    <h2>✨ Novo Cadastro</h2>
+    <p class="sub">Preencha e ganhe seu código automático no Zap</p>
+    <div id="msg-cadastro" style="display:none;font-size:13px;font-weight:700;margin-top:10px;padding:10px;border-radius:10px;background:#FEE2E2;color:#DC2626"></div>
+    <label>Seu Nome Completo</label>
+    <input id="cadNome" placeholder="Ex: Maria Silva">
+    <label>Seu WhatsApp</label>
+    <input id="cadZap" placeholder="(91) 90000-0000" inputmode="tel" maxlength="15">
+    <label>Presente que você quer ganhar</label>
+    <input id="cadPresente" placeholder="Ex: Perfume, Camisa M...">
+    <button class="btn btn3" id="btnCadastrar" onclick="cadastrarNovo()">✅ FINALIZAR CADASTRO</button>
+    <button class="btn btn2" onclick="voltarAcesso()">← JÁ TENHO CÓDIGO</button>
+    <p style="font-size:12px;color:#64748B;text-align:center;margin-top:10px">⏳ Sorteio inicia em <b>20/12 às 19:00</b><br>Você já pode alterar seu presente.</p>
+  </div>
+</section>
+
+<section class="right">
+  <div class="card">
+    <small>✨ RESULTADO</small>
+    <div id="resultado">Aguardando<br>sorteio...</div>
+    <div id="boxPresente">🎁 <b>Presente que ele(a) quer:</b><br><span id="txtPresente"></span></div>
+    <div id="restantes"></div>
+  </div>
+  <div class="box">
+    <div class="box-top"><b>Último sorteado</b><span>SORTEIO X</span></div>
+    <table><tr><th>ITEM</th><th>NOME DO SORTEADO</th><th>PRESENTE</th><th>STATUS</th><th>DATA</th></tr>
+    <tr><td id="cItem">-</td><td id="cNome">-</td><td id="cPres">-</td><td><span class="pill" id="cStatus">AGUARDANDO</span></td><td id="cData">-</td></tr></table>
+  </div>
+</section>
+
+<section id="painelAdmin">
+  <h2>📲 Enviar Acesso - Só Helio</h2>
+  <p>Clica em ENVIAR pra mandar o link + código no Zap de cada um.</p>
+  <div id="listaAdmin"></div>
+</section>
+</main>
+</div>
+<script src="amigox.js"></script>
+</body>
+</html>

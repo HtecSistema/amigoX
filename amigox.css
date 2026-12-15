@@ -1,0 +1,40 @@
+*{box-sizing:border-box;font-family:'Inter',sans-serif}
+body{margin:0;background:linear-gradient(180deg,#E0E7FF,#F8FAFC 45%,#FEF3C7);color:#0F172A;min-height:100vh}
+.container{max-width:520px;margin:0 auto;width:100%}
+header{background:#0F172A;color:#fff;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 10px 25px rgba(15,23,42,.25)}
+.badge-top{background:#1E293B;padding:6px 10px;border-radius:999px;font-size:11px;font-weight:700}
+main{padding:14px;display:flex;flex-direction:column;gap:14px}
+.left{background:#fff;border:1px solid #E2E8F0;border-radius:22px;padding:20px;box-shadow:0 12px 30px rgba(15,23,42,.08);position:relative;overflow:hidden}
+.left::before{content:"";position:absolute;top:0;left:0;right:0;height:5px;background:linear-gradient(90deg,#0EA5E9,#10B981,#F59E0B)}
+.left h2{font-size:22px;margin:0}
+.sub{font-size:13px;color:#64748B;margin:4px 0 0}
+.row2{display:flex;gap:10px}.row2>div{flex:1}
+label{font-size:11px;font-weight:800;letter-spacing:.6px;color:#64748B;display:block;margin-top:12px}
+input{width:100%;padding:11px 12px;border:2px solid #E2E8F0;border-radius:12px;font-size:14px;font-weight:600;margin-top:5px;background:#F8FAFC;outline:none}
+input:focus{border-color:#0EA5E9;background:#fff;box-shadow:0 0 0 4px rgba(14,165,233,.12)}
+input:disabled{background:#F1F5F9;color:#94A3B8}
+.btn{width:100%;margin-top:12px;background:#0EA5E9;color:#fff;border:none;padding:12px;border-radius:12px;font-size:14px;font-weight:800;cursor:pointer}
+.btn2{background:#0F172A}
+.btn3{background:#10B981}
+.btn-sorteio{background:linear-gradient(135deg,#F59E0B,#EF4444)}
+.btn:disabled{background:#E2E8F0;color:#94A3B8}
+#msg-sistema{display:none;font-size:13px;font-weight:700;margin-top:10px;padding:10px;border-radius:10px}
+#erro-codigo{display:none;color:#DC2626;font-size:12px;font-weight:700;margin-top:8px}
+hr{border:0;border-top:1px dashed #E2E8F0;margin:18px 0 0}
+.left h3{font-size:15px;margin:16px 0 0}
+.card{background:#0F172A;color:#fff;border-radius:20px;padding:20px;box-shadow:0 12px 30px rgba(15,23,42,.25)}
+.card small{color:#A78BFA;font-size:11px;font-weight:800;letter-spacing:1px}
+#resultado{font-size:26px;font-weight:900;margin-top:6px;line-height:1.1}
+#boxPresente{margin-top:12px;background:rgba(255,255,255,.08);border:1px dashed #38BDF8;border-radius:12px;padding:12px;display:none}
+#boxPresente b{color:#F59E0B}
+#txtPresente{font-size:18px;font-weight:800}
+#restantes{color:#CBD5E1;font-size:13px;margin-top:10px}
+.box{background:#fff;border:1px solid #E2E8F0;border-radius:20px;margin-top:12px;overflow:hidden;box-shadow:0 8px 20px rgba(15,23,42,.06)}
+.box-top{padding:14px 16px;border-bottom:1px solid #E2E8F0;display:flex;justify-content:space-between;align-items:center}
+.box-top span{font-size:11px;background:#FEF3C7;padding:5px 9px;border-radius:999px;font-weight:800}
+table{width:100%;border-collapse:collapse}th{padding:10px;text-align:left;font-size:11px;color:#64748B;background:#F8FAFC}td{padding:10px;border-top:1px solid #F1F5F9;font-size:14px;font-weight:600}
+.pill{background:#D1FAE5;color:#065F46;padding:5px 9px;border-radius:999px;font-size:11px;font-weight:800}
+#painelAdmin{display:none;width:100%;background:#fff;border:1px solid #E2E8F0;border-radius:20px;padding:20px}
+#painelAdmin p{font-size:13px;color:#64748B}
+.btn-cadastro{background:#fff;color:#0F172A;border:2px solid #E2E8F0;box-shadow:none}
+#boxCadastro input{margin-bottom:2px}
