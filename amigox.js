@@ -3,8 +3,8 @@ let codigoValidado = false;
 const LINK_APP = "https://htecsistema.github.io/amigoX/";
 const CONTATO_HELIO = "91986032155";
 // NOVO - DATA DE LIBERAÇÃO DO SORTEIO - MUDA AQUI
-const DATA_LIBERACAO = new Date("2026-12-15T18:00:00");
-const TEXTO_LIBERACAO = "15/12 a partir das 18:00";
+const DATA_LIBERACAO = new Date("2026-12-15T20:00:00");
+const TEXTO_LIBERACAO = "15/12 a partir das 20:00";
 
 function podeSortear(){
   return new Date() >= DATA_LIBERACAO;
@@ -51,7 +51,7 @@ async function carregarAdmin(){
 }
 
 function enviarAcesso(nome, zap, codigo){
-  const msg = `🎁 AMIGO X\nOi ${nome}!\n\nAqui teu acesso:\nLink: ${LINK_APP}\nTeu código: ${codigo}\n\nEntra no link, digita teu Zap e esse código pra liberar e fazer o sorteio do seu AMIGO X.\n\n⏳ Sorteio libera em ${TEXTO_LIBERACAO}`;
+  const msg = `🎁 AMIGO X\nOi ${nome}!\n\nAqui, seu acesso para sorteio do AMIGO X:\nLink: ${LINK_APP}\nSeu código de acesso: ${codigo}\n\nEntra no link, digita teu Zap e esse código pra liberar e fazer o sorteio do seu AMIGO X.\n\n⏳ Sorteio será *liberado HOJE* ${TEXTO_LIBERACAO}`;
   window.open('https://wa.me/'+zap+'?text='+encodeURIComponent(msg),'_blank');
 }
 
