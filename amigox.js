@@ -1,10 +1,10 @@
 const URL = "https://script.google.com/macros/s/AKfycbwGTScvSDquSZdTftZHy5o1noWTQBtJw8nSAgcIk95-3Mnm2z-V74HFKSZ5prpRRBpS1A/exec";
 let codigoValidado = false;
-const LINK_APP = "https://SEU-LINK-DO-APP-AQUI";
+const LINK_APP = "https://htecsistema.github.io/amigoX/";
 const CONTATO_HELIO = "91986032155";
 // NOVO - DATA DE LIBERAÇÃO DO SORTEIO - MUDA AQUI
-const DATA_LIBERACAO = new Date("2026-12-20T19:00:00");
-const TEXTO_LIBERACAO = "20/12 às 19:00";
+const DATA_LIBERACAO = new Date("2026-12-15T18:00:00");
+const TEXTO_LIBERACAO = "15/12 a partir das 18:00";
 
 function podeSortear(){
   return new Date() >= DATA_LIBERACAO;
