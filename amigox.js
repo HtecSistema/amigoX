@@ -36,6 +36,11 @@ async function carregarAdmin(){
   const painel = document.getElementById('painelAdmin');
   if(!painel) return;
   painel.style.display = 'block';
+  // NÃO gera mais nada aqui, só mostra os 3 checkbox
+}
+
+
+async function carregarAdminListaEnviar(){
   let r = await fetch(URL + "?acao=listar&t=" + Date.now());
   let d = await r.json();
   let html = "";
@@ -49,6 +54,7 @@ async function carregarAdmin(){
   });
   document.getElementById('listaAdmin').innerHTML = html;
 }
+
 
 function enviarAcesso(nome, zap, codigo){
   const msg = `🎁 AMIGO X\nOi ${nome}!\n\nAqui, seu acesso para sorteio do AMIGO X:\nLink: ${LINK_APP}\nSeu código de acesso: ${codigo}\n\nEntra no link, digita teu Zap e esse código pra liberar e fazer o sorteio do seu AMIGO X.\n\n⏳ Sorteio será *liberado HOJE* ${TEXTO_LIBERACAO}`;
@@ -262,3 +268,74 @@ document.addEventListener('DOMContentLoaded', () => {
     res.innerHTML = "⏳ Sorteio libera em<br>" + TEXTO_LIBERACAO;
   }
 });
+
+// LISTAS ADMIN - SÓ HELIO - CAMPOS DESCONGELADOS
+function marcarTodos(master, tbodyId){
+  document.querySelectorAll('#'+tbodyId+' input[type="checkbox"]').forEach(c => c.checked = master.checked);
+}
+
+function limparTabela(tbodyId){
+  // Limpa checkbox
+  document.querySelectorAll('#'+tbodyId+' input[type="checkbox"]').forEach(c => c.checked = false);
+  // Limpa checkbox do cabeçalho
+  let thCheck = document.querySelector('#'+tbodyId).closest('table').querySelector('thead input[type="checkbox"]');
+  if(thCheck) thCheck.checked = false;
+  // Limpa campos descongelados
+  document.querySelectorAll('#'+tbodyId+' input[type="text"]').forEach(i => i.value = '');
+  // Limpa tabela
+  document.getElementById(tbodyId).innerHTML = '';
+}
+
+async function carregarCadastro(){
+  let r1 = await fetch(URL + "?acao=listar&t=" + Date.now());
+  let d1 = await r1.json();
+  let html1 = "";
+
+(d1.lista || []).forEach(p => {
+  let azul = String(p.status||'').toUpperCase().includes('SORTEADO') ? 'class="linha-azul"' : '';
+  html1 += `<tr ${azul}>
+    <td><input type="checkbox"></td>
+    <td>${p.item||''}</td>
+    <td>${p.nome||''}</td>
+    <td>${p.contato||''}</td>
+    <td>${p.codigo||''}</td>
+    <td>${p.presente||''}</td>
+    <td>${p.status||''}</td>
+    <td>${p.data||''}</td>
+  </tr>`;
+});
+  document.getElementById('tabelaCadastro').innerHTML = html1;
+}
+
+async function carregarSorteio(){
+  let r2 = await fetch(URL + "?acao=listarSorteio&t=" + Date.now());
+  let d2 = await r2.json();
+  let html2 = "";
+(d2.lista || []).forEach(p => {
+  let azul = String(p.status||'').toUpperCase().includes('SORTEADO') ? 'class="linha-azul"' : '';
+  html2 += `<tr ${azul}>
+    <td><input type="checkbox"></td>
+    <td>${p.item||''}</td>
+    <td>${p.nome||''}</td>
+    <td>${p.presente||''}</td>
+    <td>${p.status||''}</td>
+    <td>${p.data||''}</td>
+  </tr>`;
+});
+  document.getElementById('tabelaSorteio').innerHTML = html2;
+}
+
+// 3 CHECKBOX - MOSTRA / GERA SÓ O QUE CLICAR
+async function alternarListas(){
+  let chkEnviar = document.getElementById('chkEnviar').checked;
+  let chkCad = document.getElementById('chkCadastro').checked;
+  let chkSor = document.getElementById('chkSorteio').checked;
+
+  document.getElementById('boxEnviar').style.display = chkEnviar ? 'block' : 'none';
+  document.getElementById('boxCadastroLista').style.display = chkCad ? 'block' : 'none';
+  document.getElementById('boxSorteioLista').style.display = chkSor ? 'block' : 'none';
+
+  if(chkEnviar && !document.getElementById('listaAdmin').innerHTML) carregarAdminListaEnviar();
+  if(chkCad) carregarCadastro();
+  if(chkSor) carregarSorteio();
+}
