@@ -57,7 +57,7 @@ async function carregarAdminListaEnviar(){
 
 
 function enviarAcesso(nome, zap, codigo){
-  const msg = `🎁 AMIGO X\nOi ${nome}!\n\nAqui, seu acesso para sorteio do AMIGO X:\nLink: ${LINK_APP}\nSeu código de acesso: ${codigo}\n\nEntra no link, digita teu Zap e esse código pra liberar e fazer o sorteio do seu AMIGO X.\n\n⏳ Sorteio será *liberado HOJE* ${TEXTO_LIBERACAO}`;
+  const msg = `🎁 AMIGO X\nOi ${nome}!\n\nAqui, seu acesso para sorteio do AMIGO X:\nLink: ${LINK_APP}\nSeu código de acesso: ${codigo}\n\nEntra no link, digita teu Zap e acesse o código pra liberar e fazer o sorteio do seu AMIGO X.\n\n⏳ Sorteio será *liberado HOJE* ${TEXTO_LIBERACAO}`;
   window.open('https://wa.me/'+zap+'?text='+encodeURIComponent(msg),'_blank');
 }
 
