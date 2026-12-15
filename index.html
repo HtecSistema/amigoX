@@ -7,7 +7,7 @@
 <title>Amigo X 🎁</title>
 <script>
 if(!location.search.includes('v=')){
-  location.replace(location.pathname + '?v=7');
+  location.replace(location.pathname + '?v=8');
 }
 </script>
 <link rel="icon" href="icone-512.png">
@@ -101,11 +101,62 @@ if(!location.search.includes('v=')){
 
 <section id="painelAdmin">
   <h2>📲 Enviar Acesso - Só Helio</h2>
-  <p>Clica em ENVIAR pra mandar o link + código no Zap de cada um.</p>
-  <div id="listaAdmin"></div>
+
+  <!-- 3 CHECKBOX PRA ESCOLHER -->
+<div style="display:flex;gap:16px;align-items:center;margin:12px 0;flex-wrap:nowrap">
+  <label style="display:flex;gap:6px;align-items:center;font-weight:700;font-size:13px;cursor:pointer;white-space:nowrap">
+    <input type="checkbox" id="chkEnviar" onchange="alternarListas()"> 📲 Enviar Lista
+  </label>
+  <label style="display:flex;gap:6px;align-items:center;font-weight:700;font-size:13px;cursor:pointer;white-space:nowrap">
+    <input type="checkbox" id="chkCadastro" onchange="alternarListas()"> 📋 Lista Cadastro
+  </label>
+  <label style="display:flex;gap:6px;align-items:center;font-weight:700;font-size:13px;cursor:pointer;white-space:nowrap">
+    <input type="checkbox" id="chkSorteio" onchange="alternarListas()"> 🎁 Lista Sorteio
+  </label>
+</div>
+
+  <!-- ENVIAR LISTA - COMEÇA ESCONDIDO -->
+  <div id="boxEnviar" style="display:none">
+    <p>Clica em ENVIAR pra mandar o link + código no Zap de cada um.</p>
+    <div id="listaAdmin"></div>
+  </div>
+
+  <!-- LISTA 1 - COMEÇA ESCONDIDA -->
+  <div id="boxCadastroLista" class="lista-admin" style="display:none">
+    <div class="lista-top">
+      <h3>📋 Lista - Cadastro</h3>
+      <button class="btn-limpar" onclick="limparTabela('tabelaCadastro')">🧹 LIMPAR</button>
+    </div>
+    <div style="overflow-x:auto">
+      <table class="listview">
+        <thead><tr>
+          <th><input type="checkbox" onclick="marcarTodos(this,'tabelaCadastro')"></th>
+          <th>ITEM</th><th>NOME</th><th>CONTATO</th><th>CÓDIGO</th><th>PRESENTE</th><th>STATUS</th><th>DATA</th>
+        </tr></thead>
+        <tbody id="tabelaCadastro"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- LISTA 2 - COMEÇA ESCONDIDA -->
+  <div id="boxSorteioLista" class="lista-admin" style="display:none">
+    <div class="lista-top">
+      <h3>🎁 Lista - Sorteio X</h3>
+      <button class="btn-limpar" onclick="limparTabela('tabelaSorteio')">🧹 LIMPAR</button>
+    </div>
+    <div style="overflow-x:auto">
+      <table class="listview">
+        <thead><tr>
+          <th><input type="checkbox" onclick="marcarTodos(this,'tabelaSorteio')"></th>
+          <th>ITEM</th><th>NOME DO SORTEADO</th><th>PRESENTE</th><th>STATUS</th><th>DATA</th>
+        </tr></thead>
+        <tbody id="tabelaSorteio"></tbody>
+      </table>
+    </div>
+  </div>
 </section>
 </main>
 </div>
-<script src="amigox.js?v=7"></script>
+<script src="amigox.js?v=8"></script>
 </body>
 </html>
