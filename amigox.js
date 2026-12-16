@@ -57,7 +57,7 @@ async function carregarAdminListaEnviar(){
 
 
 function enviarAcesso(nome, zap, codigo){
-  const msg = `🎁 AMIGO X\nOi ${nome}!\n\nAqui, seu acesso para sorteio do AMIGO X:\nLink: ${LINK_APP}\nSeu código de acesso: ${codigo}\n\nEntra no link, digita teu Zap e acesse o código pra liberar e fazer o sorteio do seu AMIGO X.\n\n⏳ Sorteio será *liberado HOJE* ${TEXTO_LIBERACAO}`;
+  const msg = `🎁 AMIGO X\nOi ${nome}!\n\nAqui, seu acesso para sorteio do AMIGO X:\nLink: ${LINK_APP}\nSeu código de acesso: ${codigo}\n\nEntra no link, digita teu Zap e esse código pra liberar e fazer o sorteio do seu AMIGO X.\n\n⏳ Sorteio será *liberado HOJE* ${TEXTO_LIBERACAO}`;
   window.open('https://wa.me/'+zap+'?text='+encodeURIComponent(msg),'_blank');
 }
 
@@ -72,6 +72,10 @@ async function buscarDados(){
   document.getElementById('fPresente').value = d.presente || "";
   document.getElementById('fStatus').value = d.status || "";
   document.getElementById('fData').value = d.data || "";
+// SE JÁ SORTEOU, MOSTRA QUEM TIROU
+  if(String(d.status||'').toUpperCase().includes('SORTEOU')){
+    mostrarMeuSorteado();
+  }
 }
 
 async function confirmarCodigo(){
@@ -119,6 +123,12 @@ async function salvarPresente(){
 
 // NOVO - CANCELAR INSCRIÇÃO
 async function cancelarInscricao(){
+  // TRAVA - DEPOIS QUE SORTEOU NÃO CANCELA MAIS
+  let statusAtual = (document.getElementById('fStatus').value || '').toUpperCase();
+  if(statusAtual.includes('SORTEOU') || statusAtual.includes('SORTEADO')){
+    msgSistema('⚠️ Você já fez o sorteio, não dá mais pra cancelar!', 'erro');
+    return;
+  }
   if(!codigoValidado){ msgSistema('⚠️ Valida o código primeiro pra cancelar!', 'erro'); return; }
   let zap = (document.getElementById('fContato').value || '').replace(/\D/g,'').slice(-11);
   let cod = (document.getElementById('fCodigo').value||'').trim().toLowerCase();
@@ -152,12 +162,14 @@ async function meuAmigoX(){
   let d = await r.json();
   if(d.erro){
     document.getElementById('resultado').innerText=d.erro;
-    if(d.jaSorteou){
+
+   if(d.jaSorteou){
       document.getElementById('resultado').innerText="⚠️ Você já fez seu sorteio: "+d.nome;
       document.getElementById('boxPresente').style.display='block';
       document.getElementById('txtPresente').innerText=d.presente;
       document.getElementById('btnAmigoX').disabled = true;
       document.getElementById('btnAmigoX').innerText = "✅ VOCÊ JÁ SORTEOU";
+      mostrarMeuSorteado();
     }
     return;
   }
@@ -184,6 +196,7 @@ function mostrarCadastro(){
   document.getElementById('boxCadastro').style.display='block';
   document.getElementById('cadNome').focus();
 }
+
 function voltarAcesso(){
   document.getElementById('boxCadastro').style.display='none';
   document.getElementById('boxAcesso').style.display='block';
@@ -292,7 +305,7 @@ async function carregarCadastro(){
   let html1 = "";
 
 (d1.lista || []).forEach(p => {
-  let azul = String(p.status||'').toUpperCase().includes('SORTEADO') ? 'class="linha-azul"' : '';
+  let azul = String(p.status||'').toUpperCase().includes('JÁ SORTEOU') ? 'class="linha-azul"' : '';
   html1 += `<tr ${azul}>
     <td><input type="checkbox"></td>
     <td>${p.item||''}</td>
@@ -338,4 +351,30 @@ async function alternarListas(){
   if(chkEnviar && !document.getElementById('listaAdmin').innerHTML) carregarAdminListaEnviar();
   if(chkCad) carregarCadastro();
   if(chkSor) carregarSorteio();
+}
+
+// PESQUISA NA LISTA - BUSCA EM TODAS AS COLUNAS
+function pesquisarLista(texto, tbodyId){
+  let busca = texto.toLowerCase().trim();
+  document.querySelectorAll('#'+tbodyId+' tr').forEach(linha => {
+    let conteudo = linha.innerText.toLowerCase();
+    linha.style.display = conteudo.includes(busca) ? '' : 'none';
+  });
+}
+
+// MOSTRA QUEM EU TIREI + PRESENTE DELE
+async function mostrarMeuSorteado(){
+  let zap = (document.getElementById('fContato').value || '').replace(/\D/g,'').slice(-11);
+  if(!zap) return;
+  let r = await fetch(URL+"?acao=meuamigox&contato="+encodeURIComponent(zap)+"&t="+Date.now());
+  let d = await r.json();
+  if(d.nome){
+    document.getElementById('boxMeuSorteado').style.display = 'block';
+    document.getElementById('meuSorteadoNome').innerText = d.nome;
+    document.getElementById('meuSorteadoPresente').innerText = d.presente || 'Não informou';
+    // Também mostra no card da direita
+    document.getElementById('resultado').innerText = "🏆 Você tirou: " + d.nome;
+    document.getElementById('boxPresente').style.display = 'block';
+    document.getElementById('txtPresente').innerText = d.presente || 'Não informou';
+  }
 }
