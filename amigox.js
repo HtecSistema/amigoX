@@ -62,10 +62,14 @@ function enviarAcesso(nome, zap, codigo){
   window.open('https://wa.me/'+zap+'?text='+encodeURIComponent(msg),'_blank');
 }
 
-async function buscarDados(){
+async function buscarDados(codigoJaValidado){
   let zapBusca = (document.getElementById('fContato').value || '').replace(/\D/g,'').slice(-11);
-  if(zapBusca.length < 10) return;
-  let r = await fetch(URL + "?acao=buscar&contato=" + encodeURIComponent(zapBusca));
+  // USA O CÓDIGO QUE JÁ FOI VALIDADO, NÃO LÊ DE NOVO DO CAMPO
+  let cod = (codigoJaValidado || document.getElementById('fCodigo').value || '').trim().toLowerCase();
+  if(zapBusca.length < 10){ msgSistema('⚠️ Informe o seu WhatsApp!', 'erro'); return; }
+  if(!cod){ msgSistema('⚠️ Digite o seu código!', 'erro'); return; }
+  // BUSCA SÓ PELO CÓDIGO DA COLUNA G
+  let r = await fetch(URL + "?acao=buscar&contato=" + encodeURIComponent(zapBusca) + "&codigo=" + encodeURIComponent(cod));
   let d = await r.json();
   if(d.erro){ msgSistema(d.erro, 'erro'); return; }
   document.getElementById('fItem').value = d.item || "";
@@ -73,7 +77,6 @@ async function buscarDados(){
   document.getElementById('fPresente').value = d.presente || "";
   document.getElementById('fStatus').value = d.status || "";
   document.getElementById('fData').value = d.data || "";
-// SE JÁ SORTEOU, MOSTRA QUEM TIROU
   if(String(d.status||'').toUpperCase().includes('SORTEOU')){
     mostrarMeuSorteado();
   }
@@ -82,19 +85,26 @@ async function buscarDados(){
 async function confirmarCodigo(){
   const dig = (document.getElementById('fCodigo').value||'').trim().toLowerCase();
   let zap = (document.getElementById('fContato').value || '').replace(/\D/g,'').slice(-11);
-  if(!dig){ msgSistema('⚠️ Digite o seu código de acesso', 'erro'); return; }
-  if(zap.length < 10){ msgSistema('⚠️ Digite o Zap com DDD!', 'erro'); return; }
+  if(zap.length < 10){ msgSistema('⚠️ Informe o seu WhatsApp com DDD!', 'erro'); document.getElementById('fContato').focus(); return; }
+  if(!dig){ msgSistema('⚠️ Digite o seu código de acesso', 'erro'); document.getElementById('fCodigo').focus(); return; }
+  // SÓ 1 FETCH - VALIDAR JÁ TRAZ OS DADOS
   let r = await fetch(URL + "?acao=validarcodigo&contato=" + encodeURIComponent(zap) + "&codigo=" + encodeURIComponent(dig));
   let d = await r.json();
 
-if(d.ok){
+  if(d.ok){
     codigoValidado = true;
     document.getElementById('erro-codigo').style.display='none';
-    // NOVO - PRESENTE SEMPRE LIBERADO, SORTEIO SÓ DEPOIS DA HORA
     document.getElementById('fPresente').disabled = false;
     document.getElementById('btnSalvar').disabled = false;
+    // PREENCHE DIRETO, SEM SEGUNDO FETCH
+    document.getElementById('fItem').value = d.item || "";
+    document.getElementById('fNome').value = d.nome || "";
+    document.getElementById('fPresente').value = d.presente || "";
+    document.getElementById('fStatus').value = d.status || "";
+    document.getElementById('fData').value = d.data || "";
     if(podeSortear()){
       document.getElementById('btnAmigoX').disabled = false;
+      document.getElementById('btnAmigoX').innerText = "🎲 MEU AMIGO X";
       msgSistema('✅ Código confirmado! Liberado pra alterar e sortear.', 'ok');
     } else {
       document.getElementById('btnAmigoX').disabled = true;
@@ -102,25 +112,41 @@ if(d.ok){
       msgSistema('✅ Código certo! Pode alterar seu presente. Sorteio libera em ' + TEXTO_LIBERACAO, 'ok');
       document.getElementById('resultado').innerText = "⏳ Sorteio libera em\n" + TEXTO_LIBERACAO;
     }
-    buscarDados();
+    if(String(d.status||'').toUpperCase().includes('SORTEOU')){
+      mostrarMeuSorteado();
+    }
     if(zap === CONTATO_HELIO) carregarAdmin();
     document.getElementById('fPresente').focus();
   } else {
     codigoValidado = false;
+    document.getElementById('fNome').value = "";
+    document.getElementById('fItem').value = "";
+    document.getElementById('fPresente').value = "";
+    document.getElementById('fStatus').value = "";
+    document.getElementById('fData').value = "";
+    document.getElementById('boxMeuSorteado').style.display = 'none';
+    document.getElementById('boxPresente').style.display = 'none';
+    document.getElementById('resultado').innerText = "Aguardando\nsorteio...";
+    document.getElementById('fPresente').disabled = true;
+    document.getElementById('btnSalvar').disabled = true;
+    document.getElementById('btnAmigoX').disabled = true;
     document.getElementById('erro-codigo').style.display='block';
     document.getElementById('fCodigo').value='';
     document.getElementById('fCodigo').focus();
   }
 }
 
+
 async function salvarPresente(){
   if(!codigoValidado){ msgSistema('⚠️ Valida o código primeiro!', 'erro'); return; }
   let zap = (document.getElementById('fContato').value || '').replace(/\D/g,'').slice(-11);
+  let cod = (document.getElementById('fCodigo').value||'').trim().toLowerCase();
   let p = document.getElementById('fPresente').value.trim();
-  let r = await fetch(URL+"?acao=salvarpresente&contato="+encodeURIComponent(zap)+"&presente="+encodeURIComponent(p));
+  let r = await fetch(URL+"?acao=salvarpresente&contato="+encodeURIComponent(zap)+"&codigo="+encodeURIComponent(cod)+"&presente="+encodeURIComponent(p));
   let d = await r.json();
   if(d.erro) msgSistema(d.erro, 'erro'); else msgSistema('✅ Presente atualizado!', 'ok');
 }
+
 
 // NOVO - CANCELAR INSCRIÇÃO
 async function cancelarInscricao(){
@@ -157,9 +183,13 @@ async function meuAmigoX(){
     document.getElementById('resultado').innerText = "⏳ Sorteio libera em\n" + TEXTO_LIBERACAO;
     return;
   }
+
   let zap = (document.getElementById('fContato').value || '').replace(/\D/g,'').slice(-11);
+  let cod = (document.getElementById('fCodigo').value||'').trim().toLowerCase();
+  if(zap.length < 10){ msgSistema('⚠️ Informe o seu WhatsApp!', 'erro'); return; }
+  if(!cod){ msgSistema('⚠️ Digite o seu código!', 'erro'); return; }
   document.getElementById('resultado').innerText="Sorteando...";
-  let r = await fetch(URL+"?acao=meuamigox&contato="+encodeURIComponent(zap)+"&t="+Date.now());
+  let r = await fetch(URL+"?acao=meuamigox&contato="+encodeURIComponent(zap)+"&codigo="+encodeURIComponent(cod)+"&t="+Date.now());
   let d = await r.json();
   if(d.erro){
     document.getElementById('resultado').innerText=d.erro;
@@ -377,14 +407,15 @@ function pesquisarLista(texto, tbodyId){
 // MOSTRA QUEM EU TIREI + PRESENTE DELE
 async function mostrarMeuSorteado(){
   let zap = (document.getElementById('fContato').value || '').replace(/\D/g,'').slice(-11);
+  let cod = (document.getElementById('fCodigo').value||'').trim().toLowerCase();
   if(!zap) return;
-  let r = await fetch(URL+"?acao=meuamigox&contato="+encodeURIComponent(zap)+"&t="+Date.now());
+  if(!cod) return;
+  let r = await fetch(URL+"?acao=meuamigox&contato="+encodeURIComponent(zap)+"&codigo="+encodeURIComponent(cod)+"&t="+Date.now());
   let d = await r.json();
   if(d.nome){
     document.getElementById('boxMeuSorteado').style.display = 'block';
     document.getElementById('meuSorteadoNome').innerText = d.nome;
     document.getElementById('meuSorteadoPresente').innerText = d.presente || 'Não informou';
-    // Também mostra no card da direita
     document.getElementById('resultado').innerText = "🏆 Você tirou: " + d.nome;
     document.getElementById('boxPresente').style.display = 'block';
     document.getElementById('txtPresente').innerText = d.presente || 'Não informou';
