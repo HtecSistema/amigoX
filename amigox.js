@@ -1,5 +1,6 @@
 const URL = "https://script.google.com/macros/s/AKfycbwGTScvSDquSZdTftZHy5o1noWTQBtJw8nSAgcIk95-3Mnm2z-V74HFKSZ5prpRRBpS1A/exec";
 let codigoValidado = false;
+let cadastroBloqueado = false;
 const LINK_APP = "https://htecsistema.github.io/amigoX/";
 const CONTATO_HELIO = "91986032155";
 // NOVO - DATA DE LIBERAÇÃO DO SORTEIO - MUDA AQUI
@@ -191,7 +192,12 @@ async function meuAmigoX(){
 }
 
 // NOVO - CADASTRO DE NOVO PARTICIPANTE
+
 function mostrarCadastro(){
+  if(cadastroBloqueado){
+    msgSistema('⚠️ Cadastro encerrado! O primeiro sorteio já foi feito.', 'erro');
+    return;
+  }
   document.getElementById('boxAcesso').style.display='none';
   document.getElementById('boxCadastro').style.display='block';
   document.getElementById('cadNome').focus();
@@ -206,6 +212,11 @@ async function cadastrarNovo(){
   let nome = (document.getElementById('cadNome').value||'').trim();
   let zap = (document.getElementById('cadZap').value||'').replace(/\D/g,'').slice(-11);
   let presente = (document.getElementById('cadPresente').value||'').trim();
+  if(cadastroBloqueado){
+    msgSistema('⚠️ Cadastro encerrado! O primeiro sorteio já foi feito.', 'erro');
+    return;
+  }
+
   function avisoCad(msg, campo){
     let mCad = document.getElementById('msg-cadastro');
     if(mCad){ mCad.style.display = 'block'; mCad.innerText = '⚠️ ' + msg; }
@@ -275,10 +286,11 @@ document.addEventListener('DOMContentLoaded', () => {
   if(cadZap){
     cadZap.addEventListener('input', () => mascaraZap(cadZap));
   }
+  verificarCadastroAberto();
   // Mostra aviso de liberação no card
   const res = document.getElementById('resultado');
   if(res && !podeSortear()){
-    res.innerHTML = "⏳ Sorteio libera em<br>" + TEXTO_LIBERACAO;
+  res.innerHTML = "⏳ Sorteio libera em<br>" + TEXTO_LIBERACAO;
   }
 });
 
@@ -395,4 +407,17 @@ function limparAcesso(){
   document.getElementById('btnCancelar').style.display = 'block';
   codigoValidado = false;
   document.getElementById('fContato').focus();
+}
+
+// TRAVA CADASTRO DEPOIS DO PRIMEIRO SORTEIO
+async function verificarCadastroAberto(){
+  try{
+    let r = await fetch(URL + "?acao=listarSorteio&t=" + Date.now());
+    let d = await r.json();
+    if((d.lista || []).length > 0){
+      cadastroBloqueado = true;
+      let btnCad = document.querySelector('.btn-cadastro');
+      if(btnCad) btnCad.style.display = 'none';
+    }
+  }catch(e){}
 }
