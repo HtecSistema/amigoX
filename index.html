@@ -1,3 +1,5 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,7 +9,7 @@
 <title>Amigo X 🎁</title>
 <script>
 if(!location.search.includes('v=')){
-  location.replace(location.pathname + '?v=8');
+  location.replace(location.pathname + '?v=10');
 }
 </script>
 <link rel="icon" href="icone-512.png">
@@ -20,7 +22,7 @@ if(!location.search.includes('v=')){
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="amigox.css?v=3">
 </head>
-
+<body>
 <div class="container">
 <header>
   <b>🎁 AMIGO X</b>
@@ -62,6 +64,10 @@ if(!location.search.includes('v=')){
   <label>Nome do Participante</label><input id="fNome" disabled>
   <label>Informe o seu Presente Desejado</label><input id="fPresente" disabled>
   <label>Status</label><input id="fStatus" disabled>
+  <div id="boxMeuSorteado" style="display:none;margin-top:12px;padding:12px;border:2px solid #DBEAFE;background:#EFF6FF;border-radius:12px">
+    <b>🏆 Quem você tirou:</b> <span id="meuSorteadoNome">-</span><br>
+    <b>🎁 Presente que ele(a) quer:</b> <span id="meuSorteadoPresente">-</span>
+  </div>
   <div class="row2" style="margin-top:12px">
     <button class="btn btn3" id="btnSalvar" onclick="salvarPresente()" disabled>💾 SALVAR PRESENTE</button>
     <button class="btn btn-sorteio" id="btnAmigoX" onclick="meuAmigoX()" disabled>🎲 MEU AMIGO X</button>
@@ -105,13 +111,13 @@ if(!location.search.includes('v=')){
   <!-- 3 CHECKBOX PRA ESCOLHER -->
 <div style="display:flex;gap:16px;align-items:center;margin:12px 0;flex-wrap:nowrap">
   <label style="display:flex;gap:6px;align-items:center;font-weight:700;font-size:13px;cursor:pointer;white-space:nowrap">
-    <input type="checkbox" id="chkEnviar" onchange="alternarListas()"> 📲 Enviar Lista
+    <input type="checkbox" id="chkEnviar" onchange="alternarListas()"> 📲 Enviar
   </label>
   <label style="display:flex;gap:6px;align-items:center;font-weight:700;font-size:13px;cursor:pointer;white-space:nowrap">
-    <input type="checkbox" id="chkCadastro" onchange="alternarListas()"> 📋 Lista Cadastro
+    <input type="checkbox" id="chkCadastro" onchange="alternarListas()"> 📋 Cadastro
   </label>
   <label style="display:flex;gap:6px;align-items:center;font-weight:700;font-size:13px;cursor:pointer;white-space:nowrap">
-    <input type="checkbox" id="chkSorteio" onchange="alternarListas()"> 🎁 Lista Sorteio
+    <input type="checkbox" id="chkSorteio" onchange="alternarListas()"> 🎁 Sorteio
   </label>
 </div>
 
@@ -127,6 +133,7 @@ if(!location.search.includes('v=')){
       <h3>📋 Lista - Cadastro</h3>
       <button class="btn-limpar" onclick="limparTabela('tabelaCadastro')">🧹 LIMPAR</button>
     </div>
+    <input type="text" id="pesquisaCadastro" placeholder="🔍 Pesquisar na lista... nome, zap, código, presente" oninput="pesquisarLista(this.value,'tabelaCadastro')" style="width:100%;padding:10px 12px;border:2px solid #E2E8F0;border-radius:10px;margin:8px 0;font-size:14px;outline:none">
     <div style="overflow-x:auto">
       <table class="listview">
         <thead><tr>
@@ -141,9 +148,10 @@ if(!location.search.includes('v=')){
   <!-- LISTA 2 - COMEÇA ESCONDIDA -->
   <div id="boxSorteioLista" class="lista-admin" style="display:none">
     <div class="lista-top">
-      <h3>🎁 Lista - Sorteio X</h3>
+      <h3>🎁 Lista Sorteio</h3>
       <button class="btn-limpar" onclick="limparTabela('tabelaSorteio')">🧹 LIMPAR</button>
     </div>
+    <input type="text" id="pesquisaSorteio" placeholder="🔍 Pesquisar na lista... nome, presente, status" oninput="pesquisarLista(this.value,'tabelaSorteio')" style="width:100%;padding:10px 12px;border:2px solid #E2E8F0;border-radius:10px;margin:8px 0;font-size:14px;outline:none">
     <div style="overflow-x:auto">
       <table class="listview">
         <thead><tr>
@@ -157,6 +165,6 @@ if(!location.search.includes('v=')){
 </section>
 </main>
 </div>
-<script src="amigox.js?v=8"></script>
+<script src="amigox.js?v=10"></script>
 </body>
 </html>
