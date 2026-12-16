@@ -447,8 +447,8 @@ async function verificarCadastroAberto(){
     let d = await r.json();
     if((d.lista || []).length > 0){
       cadastroBloqueado = true;
-      let btnCad = document.querySelector('.btn-cadastro');
-      if(btnCad) btnCad.style.display = 'none';
+      // NÃO ESCONDE MAIS O BOTÃO, SÓ TRAVA NO CLIQUE
     }
   }catch(e){}
 }
+
