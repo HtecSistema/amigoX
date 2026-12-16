@@ -9,7 +9,7 @@
 <title>Amigo X 🎁</title>
 <script>
 if(!location.search.includes('v=')){
-  location.replace(location.pathname + '?v=10');
+  location.replace(location.pathname + '?v=11');
 }
 </script>
 <link rel="icon" href="icone-512.png">
@@ -44,9 +44,14 @@ if(!location.search.includes('v=')){
       <input id="fCodigo" placeholder="Ex: we3r98" maxlength="6" style="text-transform:lowercase">
     </div>
   </div>
-  <button class="btn btn2" onclick="confirmarCodigo()">🔓 VALIDAR CÓDIGO</button>
+
+  <div class="row2">
+    <button class="btn btn2" onclick="confirmarCodigo()">🔓 VALIDAR</button>
+    <button class="btn btn2" onclick="limparAcesso()" style="background:#F1F5F9;color:#334155;border:1px solid #E2E8F0">🧹 LIMPAR</button>
+  </div>
   <button class="btn btn-cadastro" onclick="mostrarCadastro()">✨ SOU NOVO - QUERO ME CADASTRAR</button>
-  <div id="msg-sistema"></div>
+
+ <div id="msg-sistema"></div>
   <div id="erro-codigo">⚠️ Seu código não confere com o original.</div>
 
   <hr>
@@ -165,6 +170,6 @@ if(!location.search.includes('v=')){
 </section>
 </main>
 </div>
-<script src="amigox.js?v=10"></script>
+<script src="amigox.js?v=11"></script>
 </body>
 </html>
