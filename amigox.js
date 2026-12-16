@@ -378,3 +378,21 @@ async function mostrarMeuSorteado(){
     document.getElementById('txtPresente').innerText = d.presente || 'Não informou';
   }
 }
+
+// LIMPAR ACESSO
+function limparAcesso(){
+  document.getElementById('fContato').value = "";
+  document.getElementById('fCodigo').value = "";
+  document.getElementById('fNome').value = "";
+  document.getElementById('fPresente').value = "";
+  document.getElementById('fItem').value = "";
+  document.getElementById('fStatus').value = "";
+  document.getElementById('fData').value = "";
+  document.getElementById('resultado').innerText = "Aguardando\nsorteio...";
+  document.getElementById('boxPresente').style.display = 'none';
+  document.getElementById('boxMeuSorteado').style.display = 'none';
+  document.getElementById('erro-codigo').style.display = 'none';
+  document.getElementById('btnCancelar').style.display = 'block';
+  codigoValidado = false;
+  document.getElementById('fContato').focus();
+}
