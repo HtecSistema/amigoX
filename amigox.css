@@ -84,3 +84,8 @@ table{width:100%;border-collapse:collapse}th{padding:10px;text-align:left;font-s
   color: #1E40AF !important;
   font-weight: 700 !important;
 }
+.linha-azul td{
+  background: #DBEAFE !important;
+  color: #1E40AF !important;
+  font-weight: 700 !important;
+}
